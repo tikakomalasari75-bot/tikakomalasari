@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tika Komalasari - Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Pengaturan Dasar */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #0f172a;
+            color: #e2e8f0;
+            line-height: 1.6;
+        }
+
+        /* Navigasi */
+        nav {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #a855f7;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-weight: 400;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #a855f7;
+        }
+
+        /* Bagian Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 100px 20px 20px 20px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero h3 {
+            color: #a855f7;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .title {
+            font-size: clamp(40px, 8vw, 70px);
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1.2;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 24px;
+            font-weight: 300;
+            color: #94a3b8;
+            margin-bottom: 25px;
+        }
+
+        .summary {
+            color: #94a3b8;
+            margin-bottom: 40px;
+            font-size: 16px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Tombol */
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #a855f7;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid #a855f7;
+        }
+
+        .btn:hover {
+            background: transparent;
+            color: #a855f7;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(168, 85, 247, 0.2);
+        }
+
+        .outline-btn {
+            background: transparent;
+            color: #a855f7;
+            margin-top: 20px;
+        }
+        .outline-btn:hover {
+            background: #a855f7;
+            color: #fff;
+        }
+
+        /* Struktur Section */
+        .section {
+            padding: 100px 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 32px;
+            margin-bottom: 50px;
+            color: #fff;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 50%;
+            height: 3px;
+            background: #a855f7;
+            bottom: -10px;
+            left: 0;
+        }
+
+        .dark-bg {
+            background-color: #1e293b;
+            max-width: 100%;
+        }
+
+        .dark-bg .flex-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Grid & Cards */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid #334155;
+            transition: all 0.4s ease;
+            cursor: default;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: #a855f7;
+            box-shadow: 0 10px 30px rgba(0,0,0, 0.5);
+        }
+
+        .card h3 {
+            color: #fff;
+            font-size: 20px;
+        }
+
+        .card h4 {
+            color: #cbd5e1;
+            font-weight: 400;
+            margin-top: 5px;
+        }
+
+        .date {
+            display: inline-block;
+            color: #a855f7;
+            font-size: 14px;
+            margin: 10px 0 15px 0;
+        }
+
+        .card p {
+            color: #94a3b8;
+            font-size: 15px;
+        }
+
+        /* Flex Container untuk Keahlian */
+        .flex-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 50px;
+        }
+
+        .education-box, .skills-box {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .skills-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .tag {
+            background: rgba(168, 85, 247, 0.1);
+            color: #a855f7;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            transition: all 0.3s;
+        }
+
+        .tag:hover {
+            background: #a855f7;
+            color: #fff;
+            transform: scale(1.05);
+        }
+
+        /* Kontak & Footer */
+        .contact-info {
+            text-align: left;
+            background: #1e293b;
+            padding: 40px;
+            border-radius: 15px;
+            border: 1px solid #334155;
+        }
+
+        .contact-info p {
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .contact-info strong {
+            color: #a855f7;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: #0f172a;
+            color: #64748b;
+            font-size: 14px;
+            border-top: 1px solid #1e293b;
+        }
+
+        /* Animasi Scroll Hidden/Show */
+        .hidden {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsif Mobile */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; 
+            }
+            
+            .section {
+                padding: 60px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <h1 class="logo">Tika.</h1>
+            <ul class="nav-links">
+                <li><a href="#beranda">Beranda</a></li>
+                <li><a href="#pengalaman">Pengalaman</a></li>
+                <li><a href="#keahlian">Keahlian</a></li>
+                <li><a href="#kontak">Kontak</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header id="beranda" class="hero hidden">
+        <div class="hero-content">
+            <h3>Halo, perkenalkan saya</h3>
+            <h1 class="title">TIKA KOMALASARI</h1>
+            <h2 class="subtitle">Marketing dan Sales</h2>
+            <p class="summary">
+                Profesional dinamis yang berspesialisasi dalam manajemen proyek dan hubungan masyarakat, dengan keterampilan yang telah terbukti dalam kolaborasi dan manajemen waktu. Berkomitmen untuk mencapai tujuan organisasi dan meningkatkan kinerja tim.
+            </p>
+            <a href="#kontak" class="btn">Hubungi Saya</a>
+        </div>
+    </header>
+
+    <section id="pengalaman" class="section hidden">
+        <h2 class="section-title">Pengalaman Kerja</h2>
+        <div class="grid-container">
+            
+            <div class="card">
+                <h3>Marketing dan Sales</h3>
+                <span class="date">January 2023 - January 2025</span>
+                <p>Mencari calon konsumen, mempromosikan produk, dan melakukan penjualan langsung untuk mencapai target pendapatan Perusahaan. Bertanggung jawab menganalisis pasar, membangun hubungan pelanggan, serta menyusun strategi pemasaran yang efektif.</p>
+            </div>
+
+            <div class="card">
+                <h3>Quality Assurance</h3>
+                <h4>PT Hero Supermarket, Tbk - Tangerang</h4>
+                <span class="date">November 2017 - January 2019</span>
+                <p>Menjamin mutu produk atau layanan perusahaan memenuhi standar yang ditetapkan, berfokus pada pencegahan cacat melalui pengawasan proses. Menyusun dokumentasi dan laporan hasil pengujian untuk diserahkan kepada manajemen.</p>
+            </div>
+
+            <div class="card">
+                <h3>Operator Produksi</h3>
+                <h4>PT Smart Meter Indonesia - Tangerang</h4>
+                <span class="date">Mei 2016 - November 2017</span>
+                <p>Memproduksi KWH. Bertugas menjalankan, memantau, dan mengawasi meteran produksi di pabrik agar menghasilkan produk berkualitas tinggi sesuai target dan standar keselamatan (K3) sebelum dipasarkan.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="keahlian" class="section hidden dark-bg">
+        <div class="flex-container">
+            <div class="education-box">
+                <h2 class="section-title">Pendidikan</h2>
+                <div class="card">
+                    <h3>SMA Informatika Ciamis</h3>
+                    <span class="date">January 2012 - January 2015</span>
+                </div>
+            </div>
+            
+            <div class="skills-box">
+                <h2 class="section-title">Keahlian Utama</h2>
+                <div class="skills-tags">
+                    <span class="tag">Project Management</span>
+                    <span class="tag">Public Relation</span>
+                    <span class="tag">Kerja Sama Tim</span>
+                    <span class="tag">Manajemen Waktu</span>
+                    <span class="tag">Analisis Pasar</span>
+                    <span class="tag">Quality Control</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="kontak" class="section hidden">
+        <h2 class="section-title">Mari Berkolaborasi</h2>
+        <div class="contact-info">
+            <p><strong>Lokasi:</strong> Puri Indah Cileungsi Bogor</p>
+            <p><strong>Telepon / WA:</strong> 085723871768</p>
+            <p><strong>Email:</strong> Tikakomalasari75@gmail.com</p>
+            <a href="mailto:Tikakomalasari75@gmail.com" class="btn outline-btn">Kirim Email</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Tika Komalasari. Semua Hak Dilindungi.</p>
+    </footer>
+
+    <script>
+        // Menggunakan Intersection Observer untuk animasi muncul saat di-scroll
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15 // Elemen akan muncul jika 15% bagiannya sudah masuk layar
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Menambahkan class 'show' untuk memicu animasi CSS
+                    entry.target.classList.add('show');
+                    // Berhenti memantau elemen setelah muncul agar tidak berulang
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Mencari semua elemen dengan class 'hidden'
+        const hiddenElements = document.querySelectorAll('.hidden');
+
+        // Mendaftarkan setiap elemen ke observer
+        hiddenElements.forEach((el) => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
